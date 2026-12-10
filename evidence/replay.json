@@ -1,0 +1,77 @@
+{
+  "source_revision": "6aa44da5ef5c6d8a310ceed2cb588b7dcf500601",
+  "sha256": {
+    "board/tb/test_stop_latency_transport.sv": "bd88fcb679765ba57aa3e10d1a7228d3dc3487c44b60dbac0169082aa6948371",
+    "rtl/safety/safety_stop.sv": "b9dcfbfde713ad7896492e88c712ba07c496036e9ac5c4a7965c61508590ccf4",
+    "board/rtl/course_uart_tx.sv": "9d70faa1cdec1d8c2148963311fb85cb9f3d6fa8cacf0d58a14325df11908d08",
+    "board/rtl/chassis_json_tx.sv": "e926a7b7445a37e3f5563edf644c3355658a9d5264fb6c55aea174480efce00f",
+    "board/rtl/stop_latency_meter.sv": "c97dbe9a37f6f0e8a2b3d5e91ec9eb93642b5d8662bce911cfbf3336cc07727e",
+    "latch_review.sv": "50eab47fdf5cde06bf5fb16265a5dd2c6cccb4a5ed66698fc9d4de3113f9b446"
+  },
+  "simulator": "Verilator 5.052 2026-09-05 rev vUNKNOWN-built20260905",
+  "latch_transitions": 16,
+  "clock_hz": 50000000,
+  "trials": [
+    {
+      "trial": 1,
+      "source": 1,
+      "cycles": 91173
+    },
+    {
+      "trial": 2,
+      "source": 2,
+      "cycles": 186684
+    },
+    {
+      "trial": 3,
+      "source": 1,
+      "cycles": 121584
+    },
+    {
+      "trial": 4,
+      "source": 2,
+      "cycles": 91173
+    },
+    {
+      "trial": 5,
+      "source": 1,
+      "cycles": 186684
+    },
+    {
+      "trial": 6,
+      "source": 2,
+      "cycles": 121584
+    },
+    {
+      "trial": 7,
+      "source": 1,
+      "cycles": 91173
+    },
+    {
+      "trial": 8,
+      "source": 2,
+      "cycles": 186684
+    },
+    {
+      "trial": 9,
+      "source": 1,
+      "cycles": 121584
+    },
+    {
+      "trial": 10,
+      "source": 2,
+      "cycles": 91173
+    },
+    {
+      "trial": 11,
+      "source": 1,
+      "cycles": 186684
+    },
+    {
+      "trial": 12,
+      "source": 2,
+      "cycles": 121584
+    }
+  ],
+  "maximum_ms": 3.73368
+}
