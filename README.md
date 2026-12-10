@@ -2,9 +2,25 @@
 
 How much can a passing FPGA stop test tell an investigator about a robot that crossed a stopping boundary? This project replays the stop-command path of a camera-guided robot, tests a competing stop and release request, and uses the evidence in a [worked incident responsibility review](INCIDENT-REVIEW.md).
 
-**Result:** Across twelve simulated requests, the slowest observed zero-speed command completed in **3.734 ms**. Physical stopping distance remains an open measurement. The distinction matters when deciding whether a demonstration can resume.
+**Finding.** The original forward-drive replay peaked at 3.734 ms. A second bench that observes only the serial wire found a slower case: **3.994 ms while reversing**. Signed wheel commands take more bytes to transmit. A command already on the wire can finish after the request and delay the first complete dual-zero packet. Neither measurement includes camera recognition or physical braking.
 
-## Evidence
+## Wire-level campaign
+
+| Drive command | Timing cases | Fastest zero packet | Slowest zero packet |
+| --- | ---: | ---: | ---: |
+| Forward | 10 | 1.823 ms | 3.820 ms |
+| Reverse | 10 | 1.823 ms | 3.994 ms |
+| Pivot | 10 | 1.823 ms | 3.907 ms |
+| One wheel stationary | 10 | 1.823 ms | 3.734 ms |
+
+Every run starts from reset, establishes motion, applies a one-clock stop pulse and observes two successive zero packets. All 40 cases satisfied the 5 ms regression target. Three independently injected RTL defects produced three distinct counterexamples: motion before release, a missed zero-command deadline and an uncommanded restart. The original latch-priority check exercises a fourth defect. [Verification argument](VERIFICATION.md) · [Trial data and fault outcomes](evidence/campaign.json)
+
+## From a wire trace to an incident decision
+
+A synthetic field record gives a nominal **2 mm** stopping margin. Propagating its measurement uncertainty leaves **−6 to +10 mm**: the observations cannot settle whether the robot crossed the boundary. The investigation tool separates five event timestamps, identifies missing evidence and evaluates the distance margin. The [worked review](INCIDENT-REVIEW.md) connects those findings to competing causal explanations and the decisions under each party’s control.
+
+## Reference replay
+
 
 | Question | Method | Result |
 | --- | --- | --- |
@@ -22,9 +38,12 @@ Use Python 3.9+, Git, Verilator 5 with timing support, Make and a C++ compiler s
 git clone https://github.com/cowwwww/FPGA-vision-robot.git ../fpga-stop-source
 python3 review.py ../fpga-stop-source --output my-replay.json
 python3 check_sensitivity.py ../fpga-stop-source
+python3 campaign.py ../fpga-stop-source --output campaign-results.json
+python3 incident_trace.py examples/boundary-case.json
+python3 -m unittest -v
 ```
 
-A successful replay exits with status zero and writes the trial counts, latencies, simulator version and input hashes to the requested file. The sensitivity check succeeds only when the injected change triggers the expected assertion. Both commands build in temporary directories. After cloning, both run offline.
+A successful replay exits with status zero and writes the trial counts, latencies, simulator version and input hashes to the requested file. The sensitivity check succeeds only when the injected change triggers the expected assertion. All HDL builds use temporary directories. The tools run offline after cloning. The GitHub Actions workflow repeats the checks and archives its JSON evidence.
 
 ## Provenance
 

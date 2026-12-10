@@ -45,3 +45,11 @@ These are evidence-collection roles. One party may hold several roles, and workp
 - **Reopen the review** when firmware, chassis, speed limits or the site change. Record which evidence still applies and repeat affected checks.
 
 **Finding:** The command path can be examined reproducibly. The cause of the hypothetical overrun and legal responsibility remain undetermined. The most informative next measurement is a common timeline from cue visibility to physical rest.
+
+## Worked clearance decision
+
+Run `python3 incident_trace.py examples/boundary-case.json` to inspect a synthetic measurement record. At face value the robot travels 198 mm in a 200 mm allowance. With bounded measurement errors of ±6 mm on travel and ±2 mm on clearance, the remaining margin ranges from **−6 to +10 mm**. Either side of the boundary fits the observations. Higher precision at the UART alone would leave this finding unchanged.
+
+For an actual investigation, record all times in milliseconds against a common reference. Include clock alignment error in each stated uncertainty. Use a shared spatial origin, direction and calibrated units for clearance and maximum forward travel during the event, accounting for any excursion before final rest. Enter evidence identifiers for each measurement. The analyser propagates supplied bounds by interval subtraction and reports missing stages. Its output describes one trace. Independent calibration, trace authenticity and the choice of operating clearance remain review tasks.
+
+In the simulated transport campaign, a movement packet can finish after a stop request because transmission is already in progress. A log showing such a packet is therefore compatible with correct FPGA operation. Check whether it was already on the wire at the trigger, whether the next full command sets both wheels to zero, and whether the chassis received it. The independent receiver records completed motion packets in that interval. [Campaign evidence](evidence/campaign.json)

@@ -1,0 +1,37 @@
+{
+  "description": "Synthetic training fixture. All values are invented.",
+  "events": {
+    "cue_visible": {
+      "time_ms": 0,
+      "uncertainty_ms": 2,
+      "source": "synthetic fixture, cue_visible"
+    },
+    "stop_accepted": {
+      "time_ms": 28,
+      "uncertainty_ms": 1,
+      "source": "synthetic fixture, stop_accepted"
+    },
+    "zero_tx": {
+      "time_ms": 32,
+      "uncertainty_ms": 1,
+      "source": "synthetic fixture, zero_tx"
+    },
+    "zero_received": {
+      "time_ms": 35,
+      "uncertainty_ms": 2,
+      "source": "synthetic fixture, zero_received"
+    },
+    "at_rest": {
+      "time_ms": 185,
+      "uncertainty_ms": 5,
+      "source": "synthetic fixture, at_rest"
+    }
+  },
+  "distance": {
+    "travel_mm": 198,
+    "travel_error_mm": 6,
+    "clearance_mm": 200,
+    "clearance_error_mm": 2,
+    "source": "synthetic calibrated-track example"
+  }
+}

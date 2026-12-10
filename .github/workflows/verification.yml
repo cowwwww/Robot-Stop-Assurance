@@ -1,0 +1,29 @@
+name: Stop assurance
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install HDL simulator
+        run: sudo apt-get update && sudo apt-get install -y verilator
+      - name: Fetch the reviewed design revision
+        run: |
+          git init "$RUNNER_TEMP/robot"
+          git -C "$RUNNER_TEMP/robot" fetch --depth=1 https://github.com/cowwwww/FPGA-vision-robot.git 6aa44da5ef5c6d8a310ceed2cb588b7dcf500601
+      - name: Check investigation calculations
+        run: python3 -m unittest -v
+      - name: Replay reference and independent benches
+        run: |
+          mkdir results
+          python3 review.py "$RUNNER_TEMP/robot" --output results/replay.json
+          python3 check_sensitivity.py "$RUNNER_TEMP/robot"
+          python3 campaign.py "$RUNNER_TEMP/robot" --output results/campaign.json
+          python3 incident_trace.py examples/boundary-case.json > results/trace.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: assurance-evidence
+          path: results

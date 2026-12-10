@@ -1,0 +1,265 @@
+{
+  "source_revision": "6aa44da5ef5c6d8a310ceed2cb588b7dcf500601",
+  "clock_hz": 50000000,
+  "budget_cycles": 250000,
+  "simulator": "Verilator 5.052 2026-09-05 rev vUNKNOWN-built20260905",
+  "cases": [
+    {
+      "drive": "forward",
+      "offset": -1,
+      "cycles": 91170,
+      "inflight_completions": 0
+    },
+    {
+      "drive": "forward",
+      "offset": 0,
+      "cycles": 191016,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "forward",
+      "offset": 216,
+      "cycles": 190800,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "forward",
+      "offset": 433,
+      "cycles": 190583,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "forward",
+      "offset": 434,
+      "cycles": 190582,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "forward",
+      "offset": 4339,
+      "cycles": 186677,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "forward",
+      "offset": 4340,
+      "cycles": 186676,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "forward",
+      "offset": 4341,
+      "cycles": 186675,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "forward",
+      "offset": 43400,
+      "cycles": 147616,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "forward",
+      "offset": 86800,
+      "cycles": 104216,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "reverse",
+      "offset": -1,
+      "cycles": 91170,
+      "inflight_completions": 0
+    },
+    {
+      "drive": "reverse",
+      "offset": 0,
+      "cycles": 199696,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "reverse",
+      "offset": 216,
+      "cycles": 199480,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "reverse",
+      "offset": 433,
+      "cycles": 199263,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "reverse",
+      "offset": 434,
+      "cycles": 199262,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "reverse",
+      "offset": 4339,
+      "cycles": 195357,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "reverse",
+      "offset": 4340,
+      "cycles": 195356,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "reverse",
+      "offset": 4341,
+      "cycles": 195355,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "reverse",
+      "offset": 43400,
+      "cycles": 156296,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "reverse",
+      "offset": 86800,
+      "cycles": 112896,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "pivot",
+      "offset": -1,
+      "cycles": 91170,
+      "inflight_completions": 0
+    },
+    {
+      "drive": "pivot",
+      "offset": 0,
+      "cycles": 195356,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "pivot",
+      "offset": 216,
+      "cycles": 195140,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "pivot",
+      "offset": 433,
+      "cycles": 194923,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "pivot",
+      "offset": 434,
+      "cycles": 194922,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "pivot",
+      "offset": 4339,
+      "cycles": 191017,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "pivot",
+      "offset": 4340,
+      "cycles": 191016,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "pivot",
+      "offset": 4341,
+      "cycles": 191015,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "pivot",
+      "offset": 43400,
+      "cycles": 151956,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "pivot",
+      "offset": 86800,
+      "cycles": 108556,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "one_wheel",
+      "offset": -1,
+      "cycles": 91170,
+      "inflight_completions": 0
+    },
+    {
+      "drive": "one_wheel",
+      "offset": 0,
+      "cycles": 186676,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "one_wheel",
+      "offset": 216,
+      "cycles": 186460,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "one_wheel",
+      "offset": 433,
+      "cycles": 186243,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "one_wheel",
+      "offset": 434,
+      "cycles": 186242,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "one_wheel",
+      "offset": 4339,
+      "cycles": 182337,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "one_wheel",
+      "offset": 4340,
+      "cycles": 182336,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "one_wheel",
+      "offset": 4341,
+      "cycles": 182335,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "one_wheel",
+      "offset": 43400,
+      "cycles": 143276,
+      "inflight_completions": 1
+    },
+    {
+      "drive": "one_wheel",
+      "offset": 86800,
+      "cycles": 99876,
+      "inflight_completions": 1
+    }
+  ],
+  "faults": {
+    "release_without_event": {
+      "drive": "forward",
+      "offset": 0,
+      "failure": "UNCOMMANDED_RESTART"
+    },
+    "right_wheel_leak": {
+      "drive": "forward",
+      "offset": 0,
+      "failure": "MOTION_BEFORE_RELEASE"
+    },
+    "deferred_stop": {
+      "drive": "forward",
+      "offset": 0,
+      "failure": "ZERO_COMMAND_DEADLINE"
+    }
+  }
+}
